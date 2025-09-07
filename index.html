@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Resume Reviewer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+         
+        <div id="main-page" class="page active">
+            <div class="header">
+                <h1>Smart Resume Reviewer</h1>
+                <p class="subtitle">Get AI-powered feedback to optimize your resume for any job</p>
+                
+                
+            </div>
+
+            <div class="main-content">
+                
+                <div class="upload-section">
+                    <h2>Upload Your Resume</h2>
+                    <div class="upload-options">
+                        <div class="upload-area" id="file-upload-area">
+                            <input type="file" id="resume-file" accept=".pdf,.doc,.docx,.txt" class="file-input">
+                            <div class="upload-placeholder">
+                                <div class="upload-icon">📄</div>
+                                <p class="upload-text">
+                                    <strong>Click to browse</strong> or drag and drop your resume
+                                </p>
+                                <p class="upload-subtext">Supports PDF, DOC, DOCX, TXT (Max 10MB)</p>
+                            </div>
+                            <div class="file-preview hidden" id="file-preview">
+                                <div class="file-info">
+                                    <span class="file-name" id="file-name"></span>
+                                    <span class="file-size" id="file-size"></span>
+                                </div>
+                                <button class="remove-file-btn" id="remove-file-btn">×</button>
+                            </div>
+                        </div>
+                        
+                        <div class="divider">
+                            <span>OR</span>
+                        </div>
+                        
+                        <div class="text-input-area">
+                            <label for="resume-text" class="form-label">Paste your resume content</label>
+                            <textarea id="resume-text" class="form-control resume-textarea" 
+                                    placeholder="Paste your resume text here..." rows="12"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="config-section">
+                    <h2>Job Configuration</h2>
+                    <div class="config-grid">
+                        <div class="form-group">
+                            <label for="job-role-select" class="form-label">Target Job Role *</label>
+                            <select id="job-role-select" class="form-control">
+                                <option value="">Select job role</option>
+                                <option value="software_engineer">Software Engineer</option>
+                                <option value="product_manager">Product Manager</option>
+                                <option value="data_scientist">Data Scientist</option>
+                                <option value="marketing_manager">Marketing Manager</option>
+                                <option value="sales_manager">Sales Manager</option>
+                                <option value="ux_designer">UX Designer</option>
+                                <option value="financial_analyst">Financial Analyst</option>
+                                <option value="hr_manager">HR Manager</option>
+                                <option value="operations_manager">Operations Manager</option>
+                                <option value="consultant">Consultant</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="experience-level" class="form-label">Experience Level *</label>
+                            <select id="experience-level" class="form-control">
+                                <option value="">Select experience level</option>
+                                <option value="entry">Entry Level (0-2 years)</option>
+                                <option value="mid">Mid Level (2-5 years)</option>
+                                <option value="senior">Senior Level (5+ years)</option>
+                                <option value="executive">Executive Level (10+ years)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="job-description" class="form-label">Job Description (Optional but Recommended)</label>
+                        <textarea id="job-description" class="form-control job-desc-textarea" 
+                                placeholder="Paste the job description here for more targeted feedback..." rows="6"></textarea>
+                    </div>
+
+                    <button id="analyze-resume-btn" class="btn btn--primary btn--full-width btn--lg" disabled>
+                        Analyze Resume
+                    </button>
+                </div>
+            </div>
+
+            
+            <div class="privacy-notice">
+                <p><strong>Privacy Notice:</strong> Your resume data is processed securely and is not stored or shared. All analysis is performed in real-time and data is discarded after your session.</p>
+            </div>
+        </div>
+
+        
+        <div id="analysis-page" class="page">
+            <div class="analysis-header">
+                <h1>Analyzing Your Resume</h1>
+                <p class="analysis-subtitle">Our AI is reviewing your resume and generating personalized feedback</p>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-steps" id="progress-steps">
+                    <div class="progress-step active" data-step="parsing">
+                        <div class="step-icon">📄</div>
+                        <span class="step-label">Parsing</span>
+                    </div>
+                    <div class="progress-step" data-step="analysis">
+                        <div class="step-icon">🤖</div>
+                        <span class="step-label">AI Analysis</span>
+                    </div>
+                    <div class="progress-step" data-step="scoring">
+                        <div class="step-icon">📊</div>
+                        <span class="step-label">Scoring</span>
+                    </div>
+                    <div class="progress-step" data-step="feedback">
+                        <div class="step-icon">💡</div>
+                        <span class="step-label">Generating Feedback</span>
+                    </div>
+                </div>
+                
+                <div class="progress-bar-container">
+                    <div class="progress-bar">
+                        <div id="analysis-progress-fill" class="progress-fill"></div>
+                    </div>
+                    <span id="progress-status" class="progress-status">Parsing resume content...</span>
+                </div>
+            </div>
+        </div>
+
+         
+        <div id="results-page" class="page">
+            <div class="results-header">
+                <h1>Resume Analysis Complete</h1>
+                <div class="overall-score-display">
+                    <div class="score-circle" id="overall-score-circle">
+                        <span id="overall-score" class="score-number">85</span>
+                        <span class="score-max">/100</span>
+                    </div>
+                    <div class="score-interpretation">
+                        <span id="score-label" class="score-label">Good</span>
+                        <p id="score-description" class="score-description">Your resume is well-structured with room for improvement</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-content">
+                 
+                <div class="section-analysis">
+                    <h2>Section-by-Section Analysis</h2>
+                    <div class="sections-grid" id="sections-grid">
+                        
+                    </div>
+                </div>
+
+                 
+                <div class="summary-section">
+                    <div class="summary-grid">
+                        <div class="card">
+                            <div class="card__header">
+                                <h3>Top Strengths</h3>
+                            </div>
+                            <div class="card__body">
+                                <ul id="top-strengths" class="summary-list"></ul>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card__header">
+                                <h3>Areas to Improve</h3>
+                            </div>
+                            <div class="card__body">
+                                <ul id="top-improvements" class="summary-list"></ul>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card__header">
+                                <h3>Keyword Optimization</h3>
+                            </div>
+                            <div class="card__body">
+                                <ul id="keyword-suggestions" class="summary-list"></ul>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card__header">
+                                <h3>ATS Compatibility</h3>
+                                <div class="ats-score">
+                                    <span id="ats-score" class="status status--success">92%</span>
+                                </div>
+                            </div>
+                            <div class="card__body">
+                                <ul id="ats-recommendations" class="summary-list"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="action-buttons">
+                    <button id="generate-improved-btn" class="btn btn--secondary btn--lg">
+                        Generate Improved Version
+                    </button>
+                    <button id="download-report-btn" class="btn btn--primary btn--lg">
+                        Download Report
+                    </button>
+                    <button id="start-new-btn" class="btn btn--outline btn--lg">
+                        Start New Analysis
+                    </button>
+                </div>
+            </div>
+
+          
+            <div class="tips-section">
+                <h2>Best Practices & Tips</h2>
+                <div class="tips-grid">
+                    <div class="tip-item">
+                        <div class="tip-icon">💼</div>
+                        <div class="tip-content">
+                            <h4>Professional Summary</h4>
+                            <p>Start with a compelling 2-3 line summary that highlights your key value proposition and career achievements.</p>
+                        </div>
+                    </div>
+                    <div class="tip-item">
+                        <div class="tip-icon">📈</div>
+                        <div class="tip-content">
+                            <h4>Quantify Achievements</h4>
+                            <p>Use numbers, percentages, and metrics to demonstrate the impact of your work and contributions.</p>
+                        </div>
+                    </div>
+                    <div class="tip-item">
+                        <div class="tip-icon">🎯</div>
+                        <div class="tip-content">
+                            <h4>Tailor for Each Role</h4>
+                            <p>Customize your resume for each application by emphasizing relevant skills and experiences.</p>
+                        </div>
+                    </div>
+                    <div class="tip-item">
+                        <div class="tip-icon">🔍</div>
+                        <div class="tip-content">
+                            <h4>ATS Optimization</h4>
+                            <p>Use standard section headings, simple formatting, and include relevant keywords from the job description.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div id="improved-resume-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Improved Resume Version</h2>
+                    <button class="modal-close" id="close-improved-modal">×</button>
+                </div>
+                <div class="modal-body">
+                    <div class="improved-resume-content" id="improved-resume-content">
+                         
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="copy-improved-btn" class="btn btn--secondary">Copy to Clipboard</button>
+                    <button id="download-improved-btn" class="btn btn--primary">Download as Text</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
